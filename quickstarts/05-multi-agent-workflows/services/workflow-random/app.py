@@ -14,7 +14,7 @@ async def main():
             agents_registry_store_name="agentstatestore",
             agents_registry_key="agents_registry",
             broadcast_topic_name="beacon_channel",
-            max_iterations=3,
+            max_iterations=30,
         ).as_service(port=8004)
 
         await workflow_service.start()

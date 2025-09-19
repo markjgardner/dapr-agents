@@ -1,10 +1,17 @@
-from dapr_agents import DurableAgent
+from dapr_agents import DurableAgent, OpenAIChatClient
 from dotenv import load_dotenv
 import asyncio
 import logging
+import os
 
 
 async def main():
+    llm = OpenAIChatClient(
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
+        azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+        azure_deployment=os.environ["AZURE_OPENAI_DEPLOYMENT"],
+        api_version=os.environ["AZURE_OPENAI_API_VERSION"],
+    )
     try:
         elf_service = DurableAgent(
             name="Legolas",
@@ -17,6 +24,7 @@ async def main():
                 "Excel in ranged combat, delivering pinpoint arrow strikes from great distances.",
                 "Respond concisely, accurately, and relevantly, ensuring clarity and strict alignment with the task.",
             ],
+            llm=llm,
             message_bus_name="messagepubsub",
             state_store_name="workflowstatestore",
             state_key="workflow_state",

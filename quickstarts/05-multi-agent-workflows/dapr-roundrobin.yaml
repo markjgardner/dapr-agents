@@ -19,7 +19,7 @@ apps:
   appDirPath: ./services/elf/
   command: ["python3", "app.py"]
 
-- appID: WorkflowApp
+- appID: WorkflowApprr1
   appDirPath: ./services/workflow-roundrobin/
   command: ["python3", "app.py"]
   appPort: 8004

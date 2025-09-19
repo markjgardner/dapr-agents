@@ -17,6 +17,7 @@ spec:
         dapr.io/enabled: "true"
         dapr.io/metrics-port: "59213"
         dapr.io/unix-domain-socket-path: ""
+        dapr.io/config: "tracing"
       creationTimestamp: null
       labels:
         app: workflow-llm
@@ -35,7 +36,7 @@ spec:
         envFrom:
         - secretRef:
             name: openai-secrets
-        image: localhost:5001/workflow-llm:latest
+        image: mjgacr.azurecr.io/workflow-llm:latest
         imagePullPolicy: Always
         name: workflow-llm
         ports:

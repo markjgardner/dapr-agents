@@ -7,11 +7,9 @@ spec:
   version: v1
   metadata:
   - name: redisHost
-    value: dapr-redis-master:6379
+    value: "redis:6379"
   - name: redisPassword
-    secretKeyRef:
-      name: dapr-redis
-      key: "redis-password"
+    value: ""
   - name: keyPrefix
     value: none
   - name: actorStateStore

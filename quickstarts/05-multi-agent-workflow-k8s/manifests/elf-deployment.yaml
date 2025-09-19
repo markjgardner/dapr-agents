@@ -16,6 +16,7 @@ spec:
         dapr.io/enabled: "true"
         dapr.io/metrics-port: "59196"
         dapr.io/unix-domain-socket-path: ""
+        dapr.io/config: "tracing"
       creationTimestamp: null
       labels:
         app: elf
@@ -32,7 +33,7 @@ spec:
         envFrom:
         - secretRef:
             name: openai-secrets
-        image: localhost:5001/elf:latest
+        image: mjgacr.azurecr.io/elf:latest
         imagePullPolicy: Always
         name: elf
         resources: {}
